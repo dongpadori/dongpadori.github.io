@@ -16,7 +16,7 @@
 
 <header class="site-header">
   <div class="wrap inner">
-    <a class="brand" href="../index.html"><span class="mark"></span><span id="brandName">살림노트</span> <small>Life Notes</small></a>
+    <a class="brand" href="../index.html"><span class="mark"></span><span id="brandName">살림노트</span> <small id="brandSmall">Life Notes</small></a>
     <nav class="nav">
       <a href="../index.html#articles" id="navArticles">글</a>
       <a href="savings-calculator.html" id="navCalc">계산기</a>
@@ -118,7 +118,7 @@
     <p id="noteCalc">이 계산기는 참고용 추정치입니다. 금융기관의 실제 상품은 이자 계산 방식(월복리·일복리·세금 우대 등)이 다를 수 있으니, 가입 전 상품설명서를 확인하세요. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
   </div>
 
-  <h2 id="howTitle">계산 방식</h2>
+  <h2 id="howTitle" data-i18n="howTitle">계산 방식</h2>
   <ul id="howList">
     <li><strong>월복리</strong> — 매달 말에 납입하고, 매달 이자가 원금에 더해져 다음 달 이자의 기준이 됩니다.</li>
     <li><strong>단리</strong> — 납입한 금액마다 남은 기간에 대해서만 이자가 붙고, 이자는 원금에 더해지지 않습니다.</li>
@@ -161,7 +161,7 @@
     ko: {
       title: "적금·복리 계산기",
       desc: "단리와 월복리를 골라, 세금을 뺀 만기 수령액을 확인하세요.",
-      brand: "살림노트", navArticles: "글", navCalc: "계산기", navAbout: "소개", navContact: "문의",
+      brand: "살림노트", brandSmall: "Life Notes", navArticles: "글", navCalc: "계산기", navAbout: "소개", navContact: "문의",
       crumbsHome: "홈", crumbsTool: "계산기",
       currency: "통화", monthly: "월 납입액", monthlyHint: "매달 같은 금액을 납입한다고 가정합니다.",
       rate: "연 이자율 (%)", years: "기간 (년)", mode: "이자 방식", tax: "세금",
@@ -184,7 +184,7 @@
     en: {
       title: "Savings &amp; compound interest calculator",
       desc: "Compare simple and monthly compound interest, and see the balance after tax.",
-      brand: "Life Notes", navArticles: "Articles", navCalc: "Calculator", navAbout: "About", navContact: "Contact",
+      brand: "Life Notes", brandSmall: "살림노트", navArticles: "Articles", navCalc: "Calculator", navAbout: "About", navContact: "Contact",
       crumbsHome: "Home", crumbsTool: "Calculator",
       currency: "Currency", monthly: "Monthly deposit", monthlyHint: "Assumes the same amount every month.",
       rate: "Annual interest rate (%)", years: "Period (years)", mode: "Interest type", tax: "Tax",
@@ -207,7 +207,7 @@
     ja: {
       title: "積立・複利計算機",
       desc: "単利と月複利を切り替えて、税金を差し引いた受取額を確認できます。",
-      brand: "くらしノート", navArticles: "記事", navCalc: "計算機", navAbout: "このサイト", navContact: "お問い合わせ",
+      brand: "くらしノート", brandSmall: "Life Notes", navArticles: "記事", navCalc: "計算機", navAbout: "このサイト", navContact: "お問い合わせ",
       crumbsHome: "ホーム", crumbsTool: "計算機",
       currency: "通貨", monthly: "毎月の積立額", monthlyHint: "毎月同じ金額を積み立てる前提で計算します。",
       rate: "年利 (%)", years: "期間（年）", mode: "利息の方式", tax: "税金",
@@ -245,6 +245,7 @@
   function setHTML(id, value) { var el = $(id); if (el) el.innerHTML = value; }
 
   setText("brandName", t.brand);
+  setText("brandSmall", t.brandSmall);
   setText("navArticles", t.navArticles);
   setText("navCalc", t.navCalc);
   setText("navAbout", t.navAbout);
