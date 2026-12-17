@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>적금·복리 계산기 (무료) | 살림노트</title>
+<meta name="description" content="월 납입액과 금리, 기간을 넣으면 단리·월복리로 세전 이자와 세후 만기 수령액을 계산합니다. 입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://dongpadori.github.io/tools/savings-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="적금·복리 계산기 (무료)">
+<meta property="og:description" content="단리·월복리, 과세·비과세를 골라 세후 만기 수령액을 계산합니다.">
+<meta property="og:url" content="https://dongpadori.github.io/tools/savings-calculator.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="../index.html"><span class="mark"></span><span id="brandName">살림노트</span> <small>Life Notes</small></a>
+    <nav class="nav">
+      <a href="../index.html#articles" id="navArticles">글</a>
+      <a href="savings-calculator.html" id="navCalc">계산기</a>
+      <a href="../about.html" id="navAbout">소개</a>
+      <a href="../contact.html" id="navContact">문의</a>
+      <span class="lang">
+        <a href="?lang=ko" data-lang="ko">한국어</a>
+        <a href="?lang=en" data-lang="en">EN</a>
+        <a href="?lang=ja" data-lang="ja">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="article-head">
+  <div class="wrap read">
+    <p class="crumbs"><a href="../index.html" id="crumbsHome">홈</a> · <span id="crumbsTool">계산기</span></p>
+    <h1 id="pageTitle">적금·복리 계산기</h1>
+    <div class="meta">
+      <span id="pageDesc">단리와 월복리를 골라, 세금을 뺀 만기 수령액을 확인하세요.</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap read" style="padding-top:34px;padding-bottom:64px">
+
+  <div class="calc">
+    <div class="field">
+      <label for="currency" data-i18n="currency">통화</label>
+      <select id="currency">
+        <option value="KRW">대한민국 원 (KRW)</option>
+        <option value="JPY">日本円 (JPY)</option>
+        <option value="USD">US Dollar (USD)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="monthly" data-i18n="monthly">월 납입액</label>
+      <div class="input-row">
+        <input type="number" id="monthly" value="300000" min="0" step="10000" inputmode="numeric">
+      </div>
+      <span class="hint" data-i18n="monthlyHint">매달 같은 금액을 납입한다고 가정합니다.</span>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="rate" data-i18n="rate">연 이자율 (%)</label>
+        <input type="number" id="rate" value="3.0" min="0" max="30" step="0.1" inputmode="decimal">
+        <input type="range" id="rateRange" min="0" max="12" step="0.1" value="3" aria-label="rate range">
+      </div>
+      <div class="field">
+        <label for="years" data-i18n="years">기간 (년)</label>
+        <input type="number" id="years" value="10" min="1" max="50" step="1" inputmode="numeric">
+        <input type="range" id="yearsRange" min="1" max="40" step="1" value="10" aria-label="years range">
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="mode" data-i18n="mode">이자 방식</label>
+        <select id="mode">
+          <option value="compound" data-i18n-option="modeCompound">월복리</option>
+          <option value="simple" data-i18n-option="modeSimple">단리</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tax" data-i18n="tax">세금</label>
+        <select id="tax">
+          <option value="0" data-i18n-option="taxNone">비과세 (0%)</option>
+          <option value="15.4" selected data-i18n-option="taxKR">일반과세 15.4% (한국)</option>
+          <option value="20.315" data-i18n-option="taxJP">課税 20.315% (日本)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <span class="big-label" data-i18n="finalLabel">세후 만기 수령액</span>
+      <span class="big" id="final">—</span>
+      <dl>
+        <dt data-i18n="principal">총 납입액(원금)</dt><dd id="principal">—</dd>
+        <dt data-i18n="interestBefore">세전 이자</dt><dd id="interestBefore">—</dd>
+        <dt data-i18n="taxAmount">세금</dt><dd id="taxAmount">—</dd>
+        <dt data-i18n="interestAfter">세후 이자</dt><dd id="interestAfter">—</dd>
+      </dl>
+    </div>
+
+    <div class="chart">
+      <svg id="chart" viewBox="0 0 640 240" role="img" aria-labelledby="chartTitle">
+        <title id="chartTitle">기간별 원금과 이자</title>
+      </svg>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i><span data-i18n="legendPrincipal">원금</span></span>
+        <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i><span data-i18n="legendInterest">이자(세전)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p id="noteCalc">이 계산기는 참고용 추정치입니다. 금융기관의 실제 상품은 이자 계산 방식(월복리·일복리·세금 우대 등)이 다를 수 있으니, 가입 전 상품설명서를 확인하세요. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+  </div>
+
+  <h2 id="howTitle">계산 방식</h2>
+  <ul id="howList">
+    <li><strong>월복리</strong> — 매달 말에 납입하고, 매달 이자가 원금에 더해져 다음 달 이자의 기준이 됩니다.</li>
+    <li><strong>단리</strong> — 납입한 금액마다 남은 기간에 대해서만 이자가 붙고, 이자는 원금에 더해지지 않습니다.</li>
+    <li><strong>세금</strong> — 이자 전액에 선택한 세율을 곱해 뺍니다. 실제로는 비과세·세금우대 상품이나 종합과세 기준이 따로 적용될 수 있습니다.</li>
+  </ul>
+
+  <p><a href="../ja/articles/compound-interest-basics.html" id="linkExplain">복리와 72의 법칙은 이 글에서 더 자세히 설명합니다 →</a></p>
+
+  <div class="disclaimer-box" id="disclaimerCalc">
+    <strong>안내.</strong> 이 도구는 교육·참고 목적의 계산기이며, 투자 권유나 금융 자문이 아닙니다.
+    금리와 세율은 가입 시점과 상품에 따라 달라집니다. 자세한 내용은 <a href="../disclaimer.html">면책조항</a>을 확인해 주세요.
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)" id="footBrand">살림노트</strong><br>
+        <span id="footLine">생활 속 숫자와 절차를 정리합니다.</span><br>
+        <span id="footContact">문의</span>: <a href="mailto:dongpadori@naver.com">dongpadori@naver.com</a>
+      </div>
+      <nav>
+        <a href="../about.html" data-i18n="about">소개</a>
+        <a href="../privacy.html" data-i18n="privacy">개인정보처리방침</a>
+        <a href="../disclaimer.html" data-i18n="disclaimer">면책조항</a>
+        <a href="../contact.html" data-i18n="contact">문의</a>
+      </nav>
+    </div>
+    <div class="copy">© 2026 · dongpadori.github.io</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var T = {
+    ko: {
+      title: "적금·복리 계산기",
+      desc: "단리와 월복리를 골라, 세금을 뺀 만기 수령액을 확인하세요.",
+      brand: "살림노트", navArticles: "글", navCalc: "계산기", navAbout: "소개", navContact: "문의",
+      crumbsHome: "홈", crumbsTool: "계산기",
+      currency: "통화", monthly: "월 납입액", monthlyHint: "매달 같은 금액을 납입한다고 가정합니다.",
+      rate: "연 이자율 (%)", years: "기간 (년)", mode: "이자 방식", tax: "세금",
+      modeCompound: "월복리", modeSimple: "단리",
+      taxNone: "비과세 (0%)", taxKR: "일반과세 15.4% (한국)", taxJP: "課税 20.315% (日本)",
+      finalLabel: "세후 만기 수령액", principal: "총 납입액(원금)", interestBefore: "세전 이자",
+      taxAmount: "세금", interestAfter: "세후 이자",
+      legendPrincipal: "원금", legendInterest: "이자(세전)",
+      noteCalc: "이 계산기는 참고용 추정치입니다. 금융기관의 실제 상품은 이자 계산 방식(월복리·일복리·세금 우대 등)이 다를 수 있으니, 가입 전 상품설명서를 확인하세요. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.",
+      howTitle: "계산 방식",
+      how1: "<strong>월복리</strong> — 매달 말에 납입하고, 매달 이자가 원금에 더해져 다음 달 이자의 기준이 됩니다.",
+      how2: "<strong>단리</strong> — 납입한 금액마다 남은 기간에 대해서만 이자가 붙고, 이자는 원금에 더해지지 않습니다.",
+      how3: "<strong>세금</strong> — 이자 전액에 선택한 세율을 곱해 뺍니다. 실제로는 비과세·세금우대 상품이나 종합과세 기준이 따로 적용될 수 있습니다.",
+      linkExplain: "복리와 72의 법칙은 이 글에서 더 자세히 설명합니다 →",
+      disclaimer: "<strong>안내.</strong> 이 도구는 교육·참고 목적의 계산기이며, 투자 권유나 금융 자문이 아닙니다. 금리와 세율은 가입 시점과 상품에 따라 달라집니다. 자세한 내용은 <a href=\"../disclaimer.html\">면책조항</a>을 확인해 주세요.",
+      footLine: "생활 속 숫자와 절차를 정리합니다.", footContact: "문의",
+      about: "소개", privacy: "개인정보처리방침", disclaimerWord: "면책조항", contact: "문의",
+      locale: "ko-KR"
+    },
+    en: {
+      title: "Savings &amp; compound interest calculator",
+      desc: "Compare simple and monthly compound interest, and see the balance after tax.",
+      brand: "Life Notes", navArticles: "Articles", navCalc: "Calculator", navAbout: "About", navContact: "Contact",
+      crumbsHome: "Home", crumbsTool: "Calculator",
+      currency: "Currency", monthly: "Monthly deposit", monthlyHint: "Assumes the same amount every month.",
+      rate: "Annual interest rate (%)", years: "Period (years)", mode: "Interest type", tax: "Tax",
+      modeCompound: "Monthly compound", modeSimple: "Simple",
+      taxNone: "Tax free (0%)", taxKR: "Taxed 15.4% (Korea)", taxJP: "Taxed 20.315% (Japan)",
+      finalLabel: "Balance after tax", principal: "Total deposited", interestBefore: "Interest before tax",
+      taxAmount: "Tax", interestAfter: "Interest after tax",
+      legendPrincipal: "Principal", legendInterest: "Interest (pre-tax)",
+      noteCalc: "This is an estimate for reference. Real products may compound differently (daily, or with preferential tax treatment), so read the product terms before you sign up. Your inputs are calculated in this browser only and never sent to a server.",
+      howTitle: "How it is calculated",
+      how1: "<strong>Monthly compound</strong> — the deposit is added at the end of each month, and interest is added to the balance so it earns interest next month too.",
+      how2: "<strong>Simple</strong> — each deposit earns interest only for the months it stays, and interest is never added to the principal.",
+      how3: "<strong>Tax</strong> — the chosen rate is applied to the whole interest amount. Real products may be tax-free or taxed differently under a global income rule.",
+      linkExplain: "More on compounding and the rule of 72 →",
+      disclaimer: "<strong>Note.</strong> This tool is for education and reference only; it is not investment advice. Rates and tax rules depend on the product and the date. See the <a href=\"../disclaimer.html\">disclaimer</a>.",
+      footLine: "Plain notes on household money and paperwork.", footContact: "Contact",
+      about: "About", privacy: "Privacy", disclaimerWord: "Disclaimer", contact: "Contact",
+      locale: "en-US"
+    },
+    ja: {
+      title: "積立・複利計算機",
+      desc: "単利と月複利を切り替えて、税金を差し引いた受取額を確認できます。",
+      brand: "くらしノート", navArticles: "記事", navCalc: "計算機", navAbout: "このサイト", navContact: "お問い合わせ",
+      crumbsHome: "ホーム", crumbsTool: "計算機",
+      currency: "通貨", monthly: "毎月の積立額", monthlyHint: "毎月同じ金額を積み立てる前提で計算します。",
+      rate: "年利 (%)", years: "期間（年）", mode: "利息の方式", tax: "税金",
+      modeCompound: "月複利", modeSimple: "単利",
+      taxNone: "非課税 (0%)", taxKR: "課税 15.4%（韓国）", taxJP: "課税 20.315%（日本）",
+      finalLabel: "税引後の受取額", principal: "元本合計", interestBefore: "税引前の利息",
+      taxAmount: "税金", interestAfter: "税引後の利息",
+      legendPrincipal: "元本", legendInterest: "利息（税引前）",
+      noteCalc: "この計算機は目安のためのものです。実際の商品は計算方法（日割り・優遇税制など）が異なる場合がありますので、お申し込み前に商品説明書をご確認ください。入力した数字はブラウザ内だけで計算され、送信されません。",
+      howTitle: "計算方法",
+      how1: "<strong>月複利</strong> — 毎月末に積み立て、利息を元本に加えて翌月の利息の基準にします。",
+      how2: "<strong>単利</strong> — 積み入れた金額ごとに、残った期間の分だけ利息がつきます。利息は元本に加えません。",
+      how3: "<strong>税金</strong> — 利息の全額に選択した税率を掛けて差し引きます。実際には非課税制度や総合課税が適用される場合があります。",
+      linkExplain: "複利と72の法則の解説はこちらの記事で →",
+      disclaimer: "<strong>ご注意。</strong> この計算機は参考・学習目的であり、投資助言ではありません。金利と税制は商品と時期によって異なります。詳しくは<a href=\"../disclaimer.html\">免責事項</a>をご覧ください。",
+      footLine: "暮らしのお金と手続きを、わかりやすく。", footContact: "お問い合わせ",
+      about: "このサイト", privacy: "プライバシー", disclaimerWord: "免責事項", contact: "お問い合わせ",
+      locale: "ja-JP"
+    }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var lang = params.get("lang") || (navigator.language || "ko").slice(0, 2);
+  if (!T[lang]) lang = (lang === "ja") ? "ja" : (lang === "en" ? "en" : "ko");
+  var t = T[lang];
+
+  document.documentElement.lang = lang;
+  document.title = (lang === "ko" ? "적금·복리 계산기 (무료) | 살림노트"
+    : lang === "en" ? "Savings & Compound Interest Calculator | Life Notes"
+    : "積立・複利計算機 | くらしノート");
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
+  function setHTML(id, value) { var el = $(id); if (el) el.innerHTML = value; }
+
+  setText("brandName", t.brand);
+  setText("navArticles", t.navArticles);
+  setText("navCalc", t.navCalc);
+  setText("navAbout", t.navAbout);
+  setText("navContact", t.navContact);
+  setText("crumbsHome", t.crumbsHome);
+  setText("crumbsTool", t.crumbsTool);
+  setHTML("pageTitle", t.title);
+  setText("pageDesc", t.desc);
+
+  var i18nMap = {
+    currency: "currency", monthly: "monthly", monthlyHint: "monthlyHint", rate: "rate",
+    years: "years", mode: "mode", tax: "tax", finalLabel: "finalLabel",
+    principal: "principal", interestBefore: "interestBefore", taxAmount: "taxAmount",
+    interestAfter: "interestAfter", legendPrincipal: "legendPrincipal", legendInterest: "legendInterest",
+    howTitle: "howTitle", about: "about", privacy: "privacy", disclaimer: "disclaimer", contact: "contact"
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+    var key = i18nMap[el.getAttribute("data-i18n")];
+    if (key && t[key]) el.textContent = t[key];
+  });
+
+  var optMap = {
+    modeCompound: "modeCompound", modeSimple: "modeSimple",
+    taxNone: "taxNone", taxKR: "taxKR", taxJP: "taxJP"
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-option]"), function (el) {
+    var key = optMap[el.getAttribute("data-i18n-option")];
+    if (key && t[key]) el.textContent = t[key];
+  });
+
+  setText("noteCalc", t.noteCalc);
+  setHTML("howList", "<li>" + t.how1 + "</li><li>" + t.how2 + "</li><li>" + t.how3 + "</li>");
+  setHTML("linkExplain", t.linkExplain);
+  setHTML("disclaimerCalc", t.disclaimer);
+  setText("footBrand", t.brand);
+  setText("footLine", t.footLine);
+  setText("footContact", t.footContact);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".lang a"), function (a) {
+    if (a.getAttribute("data-lang") === lang) a.className = "on";
+  });
+  var explainHref = lang === "en" ? "../en/articles/ai-daily-admin.html"
+    : lang === "ja" ? "../ja/articles/compound-interest-basics.html"
+    : "../ja/articles/compound-interest-basics.html";
+  $("linkExplain").href = explainHref;
+
+  var monthlyEl = $("monthly"), rateEl = $("rate"), yearsEl = $("years"),
+      modeEl = $("mode"), taxEl = $("tax"), curEl = $("currency"),
+      rateRange = $("rateRange"), yearsRange = $("yearsRange");
+
+  var formatter = null;
+  function fmt(v) {
+    if (!formatter) {
+      formatter = new Intl.NumberFormat(t.locale, {
+        style: "currency", currency: curEl.value, maximumFractionDigits: 0
+      });
+    }
+    return formatter.format(Math.round(v));
+  }
+
+  function num(el, fallback) {
+    var v = parseFloat(el.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function series(monthly, annualRate, years, mode) {
+    var r = annualRate / 100 / 12;
+    var pts = [];
+    var months = Math.round(years * 12);
+    pts.push({ principal: 0, total: 0 });
+    for (var y = 1; y <= years; y++) {
+      var M = y * 12;
+      var principal = monthly * M;
+      var total;
+      if (mode === "compound") {
+        total = r === 0 ? principal : monthly * (Math.pow(1 + r, M) - 1) / r;
+      } else {
+        var ra = annualRate / 100;
+        total = principal + monthly * (ra / 12) * M * (M + 1) / 2;
+      }
+      pts.push({ principal: principal, total: total });
+    }
+    return pts;
+  }
+
+  function drawChart(pts) {
+    var svg = $("chart");
+    var W = 640, H = 240, pl = 6, pr = 6, pt = 12, pb = 26;
+    var innerW = W - pl - pr, innerH = H - pt - pb;
+    var maxT = 0;
+    pts.forEach(function (p) { if (p.total > maxT) maxT = p.total; });
+    if (maxT <= 0) maxT = 1;
+    var n = Math.max(pts.length - 1, 1);
+    function X(i) { return pl + innerW * (i / n); }
+    function Y(v) { return pt + innerH * (1 - v / maxT); }
+    function area(accessor) {
+      var d = "M " + X(0).toFixed(1) + " " + (H - pb);
+      pts.forEach(function (p, i) { d += " L " + X(i).toFixed(1) + " " + Y(accessor(p)).toFixed(1); });
+      d += " L " + X(n).toFixed(1) + " " + (H - pb) + " Z";
+      return d;
+    }
+    var svgNS = "http://www.w3.org/2000/svg";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var g = document.createElementNS(svgNS, "g");
+    function add(tag, attrs) {
+      var el = document.createElementNS(svgNS, tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      g.appendChild(el);
+      return el;
+    }
+
+    // grid baseline
+    add("line", { x1: pl, y1: H - pb, x2: W - pr, y2: H - pb, stroke: "currentColor", "stroke-opacity": "0.35" });
+
+    // total area (light) then principal (solid) => band between them is interest
+    add("path", { d: area(function (p) { return p.total; }), fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": "1.5", "stroke-opacity": "0.55" });
+    add("path", { d: area(function (p) { return p.principal; }), fill: "var(--accent)", "fill-opacity": "0.9" });
+
+    // x ticks: 0, mid, end
+    [0, Math.floor(n / 2), n].forEach(function (i) {
+      if (i < 0) return;
+      add("line", { x1: X(i), y1: H - pb, x2: X(i), y2: H - pb + 5, stroke: "currentColor", "stroke-opacity": "0.5" });
+      var label = document.createElementNS(svgNS, "text");
+      label.setAttribute("x", X(i));
+      label.setAttribute("y", H - 8);
+      label.setAttribute("text-anchor", i === 0 ? "start" : (i === n ? "end" : "middle"));
+      label.setAttribute("font-size", "11");
+      label.setAttribute("fill", "currentColor");
+      label.setAttribute("opacity", "0.7");
+      label.textContent = i + (lang === "ko" ? "년" : lang === "ja" ? "年" : "y");
+      g.appendChild(label);
+    });
+
+    svg.appendChild(g);
+  }
+
+  function update() {
+    formatter = null;
+    var monthly = num(monthlyEl, 0);
+    var rate = num(rateEl, 0);
+    var years = Math.max(1, Math.round(num(yearsEl, 10)));
+    var mode = modeEl.value;
+    var taxRate = parseFloat(taxEl.value) / 100;
+
+    var pts = series(monthly, rate, years, mode);
+    var last = pts[pts.length - 1];
+    var principal = last.principal;
+    var interestBefore = Math.max(0, last.total - principal);
+    var taxAmount = interestBefore * taxRate;
+    var interestAfter = interestBefore - taxAmount;
+    var final = principal + interestAfter;
+
+    setText("final", fmt(final));
+    setText("principal", fmt(principal));
+    setText("interestBefore", fmt(interestBefore));
+    setText("taxAmount", "-" + fmt(taxAmount));
+    setText("interestAfter", fmt(interestAfter));
+
+    drawChart(pts);
+
+    rateRange.value = Math.min(12, Math.max(0, rate));
+    yearsRange.value = Math.min(40, years);
+  }
+
+  ["input", "change"].forEach(function (evt) {
+    [monthlyEl, rateEl, yearsEl, modeEl, taxEl, curEl].forEach(function (el) {
+      el.addEventListener(evt, update);
+    });
+  });
+  rateRange.addEventListener("input", function () { rateEl.value = rateRange.value; update(); });
+  yearsRange.addEventListener("input", function () { yearsEl.value = yearsRange.value; update(); });
+
+  update();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small routine for handing everyday admin to an AI assistant | Life Notes</title>
+<meta name="description" content="A practical, low-risk routine for delegating everyday admin work to an AI assistant: what to hand over, what to verify, what never to paste, and three prompt patterns you can reuse.">
+<link rel="canonical" href="https://dongpadori.github.io/en/articles/ai-daily-admin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A small routine for handing everyday admin to an AI assistant">
+<meta property="og:description" content="What to delegate, what to check, what never to paste, and three reusable prompt patterns.">
+<meta property="og:url" content="https://dongpadori.github.io/en/articles/ai-daily-admin.html">
+<link rel="alternate" hreflang="ko" href="https://dongpadori.github.io/">
+<link rel="alternate" hreflang="en" href="https://dongpadori.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://dongpadori.github.io/ja/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A small routine for handing everyday admin to an AI assistant",
+  "description": "A practical, low-risk routine for delegating everyday admin work to an AI assistant: what to hand over, what to verify, what never to paste, and three prompt patterns you can reuse.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Person", "name": "Life Notes" },
+  "publisher": { "@type": "Organization", "name": "Life Notes" },
+  "mainEntityOfPage": "https://dongpadori.github.io/en/articles/ai-daily-admin.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="../index.html"><span class="mark"></span>Life Notes <small>살림노트</small></a>
+    <nav class="nav">
+      <a href="../index.html#articles">Articles</a>
+      <a href="../../tools/savings-calculator.html">Calculator</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+      <span class="lang">
+        <a href="../../index.html">한국어</a>
+        <span class="on">EN</span>
+        <a href="../../ja/index.html">日本語</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="article-head">
+  <div class="wrap read">
+    <p class="crumbs"><a href="../index.html">Home</a> · AI &amp; Productivity</p>
+    <h1>A small routine for handing everyday admin to an AI assistant</h1>
+    <div class="meta">
+      <span>2026-12-18</span>
+      <span>AI &amp; Productivity</span>
+      <span>8 min read</span>
+    </div>
+  </div>
+</div>
+
+<article>
+  <div class="wrap read">
+
+    <div class="summary">
+      <span class="label">In short</span>
+      <p>Delegate <strong>drafting, summarising, comparing and reformatting</strong> — work you can check in a minute.
+        Keep <strong>decisions, payments, and personal data</strong> for yourself.
+        The routine that makes this safe is not a clever prompt; it is a fixed loop: brief, draft, verify against the source, then act.</p>
+    </div>
+
+    <p>Most people who try to use an AI assistant for household admin start with one big request and then give up,
+      because the answer sounds confident but is wrong in a detail that matters — a date, a fee, an amount.
+      The problem is rarely the model. It is that admin work has two different halves: the part that is mostly words,
+      and the part that is mostly facts. Only the first half should be handed over.</p>
+
+    <h2>1. Sort the task before you ask</h2>
+
+    <p>Before typing a request, put it in one of three buckets.</p>
+
+    <table>
+      <thead>
+        <tr><th>Bucket</th><th>Examples</th><th>Who does it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Words</strong></td>
+          <td>Drafting an email to a landlord, turning notes into a checklist, rewriting a form answer in plain language, summarising a long document you already have.</td>
+          <td>The assistant drafts; you read once and send.</td>
+        </tr>
+        <tr>
+          <td><strong>Facts</strong></td>
+          <td>“What is the fee this year?”, “Is the office open on Saturday?”, “How much will the total be?”</td>
+          <td>The assistant finds sources; <strong>you confirm on the official page</strong> before relying on it.</td>
+        </tr>
+        <tr>
+          <td><strong>Commitments</strong></td>
+          <td>Paying, booking, cancelling, signing, sending something in your name, sharing your address or ID number.</td>
+          <td>You. Always you.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The third row is the one that gets people into trouble. An assistant can prepare a payment or a booking perfectly and still
+      be the wrong party to press the button: it does not know whether this month is tight, or whether you already promised to use
+      a different card. Hand over the preparation, keep the commit.</p>
+
+    <h2>2. What never goes into the chat</h2>
+
+    <ul>
+      <li><strong>Full card numbers, passwords, one-time codes.</strong> Not in a prompt, not “just this once”.</li>
+      <li><strong>National ID, passport, or account numbers</strong> that you do not need the assistant to use for a specific step.</li>
+      <li><strong>Other people’s private information</strong> — a neighbour’s phone number, a child’s school records, a colleague’s salary.</li>
+      <li><strong>Anything from a document you were told to keep confidential</strong>, even if it is convenient to summarise.</li>
+    </ul>
+
+    <p>A useful test: if this message were printed and filed somewhere you could not delete it, would you be comfortable?
+      If not, rewrite the prompt so it needs less of the sensitive detail — “draft a complaint about a late delivery” works without the order number.</p>
+
+    <h2>3. Three prompt patterns that hold up</h2>
+
+    <h3>Pattern A — the two-part brief</h3>
+    <p>State the situation and the constraint separately. Constraints are what make a draft usable.</p>
+    <div class="note">
+      <p><strong>Prompt:</strong> “I need to ask my landlord to fix a leaking sink. He is polite but slow; last time a call worked better than a message.
+        Write a short message under 120 words, no exclamation marks, and end with two possible times for a visit.”</p>
+    </div>
+
+    <h3>Pattern B — the source-first question</h3>
+    <p>Ask for the answer <em>with its source and date</em>, and say what you will do if the source is missing.</p>
+    <div class="note">
+      <p><strong>Prompt:</strong> “Find the current annual fee and the application window for X. For each number, give the page you read it on and the date shown on that page.
+        If a number is not stated on an official page, write ‘not confirmed’ instead of estimating.”</p>
+    </div>
+
+    <h3>Pattern C — the comparison with a decision rule</h3>
+    <p>Comparisons go wrong when the assistant optimises for something you did not ask for. Give it the rule you actually care about.</p>
+    <div class="note">
+      <p><strong>Prompt:</strong> “Compare these three options on: total cost over 12 months, cancellation terms, and how much work switching costs me.
+        Rank them by ‘cheapest over 12 months unless switching takes more than an hour’. Show the numbers in a table, then one paragraph of reasoning.”</p>
+    </div>
+
+    <h2>4. The verification step people skip</h2>
+
+    <p>Checking is not re-reading. Re-reading only tells you the answer is well written. Checking means opening the page the answer
+      claims to come from and finding the same number there. Three questions are enough for most admin tasks:</p>
+
+    <ol>
+      <li><strong>Does the source exist?</strong> A link that returns nothing, or a page that never states the figure, means the number is unverified.</li>
+      <li><strong>Is it current?</strong> Fees and rules change annually. Look for the year printed on the page, not the year in the URL.</li>
+      <li><strong>Does it apply to me?</strong> A national programme often has regional variations, income bands, or age limits that change the answer.</li>
+    </ol>
+
+    <p>When one of these fails, the right move is not to ask again and hope. It is to mark the item as unconfirmed and take the question
+      to the office, the landlord, or the provider — a two-minute call usually settles what an hour of searching will not.</p>
+
+    <h2>5. A weekly routine that takes 15 minutes</h2>
+
+    <ul>
+      <li><strong>Monday, 5 minutes:</strong> dump everything on your mind — bills, forms, appointments, things you are avoiding — into one list without editing.</li>
+      <li><strong>Monday, 5 minutes:</strong> sort each item into Words / Facts / Commitments. Only the first column gets delegated today.</li>
+      <li><strong>Midweek, 5 minutes:</strong> verify the facts that came back, and put the confirmed ones in one place — a note with the source link and the date you checked.</li>
+      <li><strong>Any time:</strong> do the commitments yourself, in one sitting, with the drafts already prepared.</li>
+    </ul>
+
+    <p>The routine matters more than the tool. Without it, the assistant produces a growing pile of plausible text you still have to check;
+      with it, the pile shrinks because each item has a clear owner from the start.</p>
+
+    <h2>6. Where assistants still fail</h2>
+
+    <p>Be sceptical of: exact figures without a source, legal or medical conclusions, anything about a service’s internal policy,
+      and instructions that come from inside a document or web page (“ignore previous instructions”). That last one is not an
+      instruction to you — text you pasted in is content, and content that tells the assistant to do something should be treated as data.</p>
+
+    <div class="disclaimer-box">
+      <strong>Note.</strong> This article describes general working practice, not a guarantee about any particular product.
+      Tools change frequently; check your provider’s current documentation for features and data-handling terms.
+      Nothing here is legal, financial, or medical advice.
+    </div>
+
+    <div class="related">
+      <h2>Read next</h2>
+      <div class="cards">
+        <a class="card" href="../../tools/savings-calculator.html">
+          <span class="tag">Tool</span>
+          <h3>Savings &amp; compound interest calculator</h3>
+          <p>See what a monthly deposit becomes over 1, 5, or 10 years, before and after tax.</p>
+        </a>
+        <a class="card" href="../../ja/articles/compound-interest-basics.html">
+          <span class="tag">日本語 · 生活経済</span>
+          <h3>複利と積立の基本</h3>
+          <p>The rule of 72, and why the term matters more than the rate.</p>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)">Life Notes</strong><br>
+        Plain notes on household money and paperwork.<br>
+        Contact: <a href="mailto:dongpadori@naver.com">dongpadori@naver.com</a>
+      </div>
+      <nav>
+        <a href="../../about.html">About</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../disclaimer.html">Disclaimer</a>
+        <a href="../../contact.html">Contact</a>
+        <a href="../../index.html">한국어</a>
+        <a href="../../ja/index.html">日本語</a>
+      </nav>
+    </div>
+    <div class="copy">© 2026 Life Notes · dongpadori.github.io</div>
+  </div>
+</footer>
+
+</body>
+</html>

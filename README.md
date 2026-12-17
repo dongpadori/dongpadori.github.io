@@ -1,0 +1,33 @@
+# 살림노트 · Life Notes · くらしノート
+
+생활경제 · 육아 지원 · AI 생산성에 관한 실용 정보를 한국어·영어·일본어로 정리하는 정적 사이트입니다.
+`https://dongpadori.github.io/` 에 GitHub Pages로 배포됩니다.
+
+## 구조
+
+```
+index.html                                   한국어 홈
+en/index.html                                English home
+ja/index.html                                日本語ホーム
+articles/childcare-service-2026.html         한국어 글 — 아이돌봄서비스 2026
+en/articles/ai-daily-admin.html              English article — AI & everyday admin
+ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
+tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
+about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
+404.html  robots.txt  sitemap.xml  assets/style.css
+```
+
+## 원칙
+
+- 모든 글은 공식 출처를 확인하고 **확인일**을 본문에 적습니다.
+- 제도·요금·세율은 바뀔 수 있으므로, 실제 신청 전 공식 페이지 재확인을 안내합니다.
+- 계산기는 입력값을 서버로 보내지 않고 브라우저 안에서만 계산합니다.
+- 광고(Google AdSense)는 별도 스크립트로 붙이며, 본문과 분리해 표시합니다.
+
+## 로컬 확인
+
+```
+python3 -m http.server 8000
+```
+
+빌드 과정은 없습니다. 정적 파일을 그대로 올리면 됩니다.
