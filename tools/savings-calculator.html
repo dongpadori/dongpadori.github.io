@@ -296,6 +296,17 @@
       modeEl = $("mode"), taxEl = $("tax"), curEl = $("currency"),
       rateRange = $("rateRange"), yearsRange = $("yearsRange");
 
+  // 언어별 기본값: 통화·세금·월 납입액 (이후 자유롭게 바꿀 수 있음)
+  var LANG_DEFAULTS = {
+    ko: { cur: "KRW", tax: "15.4", monthly: "300000" },
+    en: { cur: "USD", tax: "0", monthly: "500" },
+    ja: { cur: "JPY", tax: "20.315", monthly: "30000" }
+  };
+  var ld = LANG_DEFAULTS[lang];
+  curEl.value = ld.cur;
+  taxEl.value = ld.tax;
+  monthlyEl.value = ld.monthly;
+
   var formatter = null;
   function fmt(v) {
     if (!formatter) {
