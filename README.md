@@ -10,6 +10,7 @@ index.html                                   한국어 홈
 en/index.html                                English home
 ja/index.html                                日本語ホーム
 articles/childcare-service-2026.html         한국어 글 — 아이돌봄서비스 2026
+articles/pension-irp-tax-credit-2026.html    한국어 글 — 연금저축·IRP 세액공제 2026
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
