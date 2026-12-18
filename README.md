@@ -13,6 +13,7 @@ articles/childcare-service-2026.html         한국어 글 — 아이돌봄서�
 articles/pension-irp-tax-credit-2026.html    한국어 글 — 연금저축·IRP 세액공제 2026
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
+ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
 about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
 404.html  robots.txt  sitemap.xml  assets/style.css
