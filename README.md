@@ -15,6 +15,7 @@ articles/year-end-tax-2026-changes.html      한국어 글 — 2026년 연말정
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 en/articles/year-end-money-checklist-2026.html  English article — 2026 year-end money & tax checklist (Dec 31 deadlines)
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
+ja/articles/nisa-year-end-2026-kodomo-nisa.html  日本語記事 — 新NISA 2026年の年末チェックリスト（受渡日の締切・こどもNISA）
 ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
 about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
