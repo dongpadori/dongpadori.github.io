@@ -15,6 +15,7 @@ articles/year-end-tax-2026-changes.html      한국어 글 — 2026년 연말정
 articles/electricity-rate-freeze-2027-q1.html  한국어 글 — 2027년 1분기 전기요금 동결과 겨울 난방비·복지할인
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 en/articles/year-end-money-checklist-2026.html  English article — 2026 year-end money & tax checklist (Dec 31 deadlines)
+en/articles/2027-money-reset-guide.html      English article — 2027 money reset guide (new limits from Jan 1, budget reset)
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
 ja/articles/nisa-year-end-2026-kodomo-nisa.html  日本語記事 — 新NISA 2026年の年末チェックリスト（受渡日の締切・こどもNISA）
 ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
