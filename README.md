@@ -19,6 +19,7 @@ en/articles/2027-money-reset-guide.html      English article — 2027 money rese
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
 ja/articles/nisa-year-end-2026-kodomo-nisa.html  日本語記事 — 新NISA 2026年の年末チェックリスト（受渡日の締切・こどもNISA）
 ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
+ja/articles/winter-electricity-gas-bills-2026-2027.html  日本語記事 — 冬の電気代・ガス代 年末チェックリスト（電気・ガス料金支援と省エネ）
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
 about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
 404.html  robots.txt  sitemap.xml  assets/style.css
