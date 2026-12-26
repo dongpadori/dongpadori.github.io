@@ -14,6 +14,7 @@ articles/pension-irp-tax-credit-2026.html    한국어 글 — 연금저축·IRP
 articles/year-end-tax-2026-changes.html      한국어 글 — 2026년 연말정산 달라지는 점 총정리 (주말 특집)
 articles/electricity-rate-freeze-2027-q1.html  한국어 글 — 2027년 1분기 전기요금 동결과 겨울 난방비·복지할인
 articles/water-meter-freeze-prevention-2026.html  한국어 글 — 수도계량기 동파 예방·해동 가이드 (채우기·틀기·녹이기, 요금·교체비·누수 감면)
+articles/year-end-tax-last-call-checklist-2026.html  한국어 글 — 12월 31일 마감 전 연말정산 막판 체크리스트 (주말 특집)
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 en/articles/year-end-money-checklist-2026.html  English article — 2026 year-end money & tax checklist (Dec 31 deadlines)
 en/articles/2027-money-reset-guide.html      English article — 2027 money reset guide (new limits from Jan 1, budget reset)
