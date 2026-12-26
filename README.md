@@ -23,6 +23,7 @@ ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
 ja/articles/nisa-year-end-2026-kodomo-nisa.html  日本語記事 — 新NISA 2026年の年末チェックリスト（受渡日の締切・こどもNISA）
 ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
 ja/articles/winter-electricity-gas-bills-2026-2027.html  日本語記事 — 冬の電気代・ガス代 年末チェックリスト（電気・ガス料金支援と省エネ）
+ja/articles/kakutei-shinkoku-2027-guide.html  日本語記事 — 令和8年分の確定申告ガイド 2027（申告期間・基礎控除104万円・給与所得控除74万円・スマホ申告・医療費控除）
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
 about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
 404.html  robots.txt  sitemap.xml  assets/style.css
