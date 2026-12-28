@@ -20,6 +20,7 @@ en/articles/ai-daily-admin.html              English article — AI & everyday a
 en/articles/year-end-money-checklist-2026.html  English article — 2026 year-end money & tax checklist (Dec 31 deadlines)
 en/articles/2027-money-reset-guide.html      English article — 2027 money reset guide (new limits from Jan 1, budget reset)
 en/articles/minimum-wage-2027-state-increases.html  English article — Minimum wage 2027: 16 states raise pay on Jan 1 (new rates, tipped wages, cities, paycheck math)
+en/articles/subscription-audit-2027.html      English article — Subscription audit 2027 (find recurring charges, keep-or-cancel worksheet, ROSCA/state rules, Louisiana Click-to-Cancel Act from Jan 1, disputes)
 ja/articles/compound-interest-basics.html    日本語記事 — 複利と積立
 ja/articles/nisa-year-end-2026-kodomo-nisa.html  日本語記事 — 新NISA 2026年の年末チェックリスト（受渡日の締切・こどもNISA）
 ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと納税 2026年分の年末ガイド
