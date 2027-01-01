@@ -29,6 +29,7 @@ ja/articles/furusato-nozei-2026-year-end.html 日本語記事 — ふるさと�
 ja/articles/winter-electricity-gas-bills-2026-2027.html  日本語記事 — 冬の電気代・ガス代 年末チェックリスト（電気・ガス料金支援と省エネ）
 ja/articles/kakutei-shinkoku-2027-guide.html  日本語記事 — 令和8年分の確定申告ガイド 2027（申告期間・基礎控除104万円・給与所得控除74万円・スマホ申告・医療費控除）
 ja/articles/2027-money-changes-calendar.html  日本語記事 — 2027年に変わるお金の制度カレンダー（防衛特別所得税・こどもNISA・食料品消費税1%・国民年金18,290円・高額療養費・厚生年金上限68万円・社会保険拡大36人以上）
+ja/articles/jidouteate-2027-guide.html  日本語記事 — 児童手当 2027年版（2027年4月分から金額が変わる世帯・月額1万5,000円/1万円/3万円・偶数月の支給日・第3子の数え方22歳年度末・申請と現況届）
 tools/savings-calculator.html                적금·복리 계산기 (한/영/일 전환)
 about.html  privacy.html  disclaimer.html  contact.html   정책 페이지
 404.html  robots.txt  sitemap.xml  assets/style.css
