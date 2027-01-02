@@ -17,6 +17,7 @@ articles/water-meter-freeze-prevention-2026.html  한국어 글 — 수도계량
 articles/year-end-tax-last-call-checklist-2026.html  한국어 글 — 12월 31일 마감 전 연말정산 막판 체크리스트 (주말 특집)
 articles/2027-january-changes-korea.html  한국어 글 — 2027년 1월 1일부터 달라지는 것 총정리 (최저임금·연금·육아·세금·청약·생활)
 articles/weekly-holiday-pay-annual-leave-2027.html  한국어 글 — 2027년 주휴수당 조건·계산법 및 연차 발생 기준 총정리 (최저임금 10,700원·주 15시간·연차 최대 25일·6월 반일 연차)
+articles/2027-changes-childcare-budget-tax-6.html  한국어 글 — 2027년부터 달라지는 육아·가계·세금 제도 6가지, 1월 바로 챙길 것들 (주말 특집 · 어린이집 급·간식비·아이돌봄 2027·월세 세액공제 1,400만원·인적용역 원천징수 2.2%·생계비계좌 분리송금·기초연금 4월 차등)
 en/articles/ai-daily-admin.html              English article — AI & everyday admin
 en/articles/year-end-money-checklist-2026.html  English article — 2026 year-end money & tax checklist (Dec 31 deadlines)
 en/articles/2027-money-reset-guide.html      English article — 2027 money reset guide (new limits from Jan 1, budget reset)
